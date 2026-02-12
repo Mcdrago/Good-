@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  background: linear-gradient(135deg,#ffd6e7,#ffeaf4);
+  transition: background 2s;
+}
+
+/* Floating elements */
+.floating {
+  position: fixed;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes floatUp { 0% { transform: translateY(0); } 100% { transform: translateY(-110vh); } }
+
+/* Landing Text */
+#landingText {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  margin-top: 150px;
+  color: #ff2e75;
+  opacity: 0;
+  transition: 2s;
+  text-shadow: 0 0 15px #fff;
+}
+
+#subText {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  margin-top: 20px;
+  color: #ff6ea1;
+  opacity: 0;
+  transition: 2s;
+}
+
+/* Proposal */
+#proposal h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #ff3b85;
+  opacity: 0;
+  transition: 2s;
+  margin-top: 50px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.yes { background: #ff2e75; color: white; }
+.no { background: #444; color: white; position: relative; }
+.music-btn { background: #ff77aa; color:white; font-size:16px; border-radius:30px; padding:12px 25px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+.music-btn span { margin-left: 8px; }
+.hidden { display: none; }
+
+/* Flower Section */
+#flowerSection { margin-top: 40px; }
+#flowerSection button { position: relative; z-index: 1000; }
+#lily { font-size: 120px; text-shadow: 0 0 20px #ff77aa; }
+
+/* Letter */
+#letter {
+  max-width: 600px;
+  margin: 30px auto;
+  font-size: 20px;
+  line-height: 1.8;
+  font-family: 'Great Vibes', cursive;
+  opacity: 0;
+  transition: 2s;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  z-index: 2000;
+}
+
+/* Fireworks / rose container */
+#roseContainer {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+.rose {
+  position: absolute;
+  font-size: 24px;
+  animation: fall 5s linear forwards;
+}
+@keyframes fall {
+  0% { transform: translateY(-50px) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- Landing -->
+<div id="landing">
+  <button class="music-btn" id="musicBtn">▶️ <span>Play Music</span></button>
+  <h1 id="landingText">Hello Love 💗</h1>
+  <h3 id="subText">Hope you had a great day ✨</h3>
+</div>
+
+<!-- Proposal -->
+<div id="proposal" class="hidden">
+  <h2 id="proposalText">Will you Be mine — not for a moment, not for a lifetime… but always and forever, until the last star fades and eternity ends.</h2>
+  <button class="yes" id="yesBtn">Kabul Hai 💖</button>
+  <button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<!-- Flower -->
+<div id="flowerSection" class="hidden">
+  <button id="grabFlowerBtn">Grab Your Flower 🌸</button>
+</div>
+
+<div id="flowerArea" class="hidden">
+  <div id="lily">🌸</div>
+  <div id="letter">
+    <p>
+      When you love someone,<br>
+      you have to be brave — brave enough to tell them you love them,<br>
+      or brave enough to watch them love someone else.<br><br>
+      And I don’t want to be the second one.<br><br>
+      As I said earlier…<br>
+      I intend to be your last.<br><br>
+      Yours,<br>
+      Santa Klaus ❤️<br><br>
+      If you are in, I will be waiting for your text.
+    </p>
+  </div>
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup hidden">
+  <p>Are you sure, Love? Think again 😜💗</p>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="150">
+  <br><br>
+  <button onclick="closePopup()">Okay okay 😅</button>
+</div>
+
+<!-- Rose Container -->
+<div id="roseContainer"></div>
+
+<!-- Hidden YouTube iframe -->
+<iframe id="ytplayer" width="0" height="0" src="https://www.youtube.com/embed/Vabo2KVaEwA?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+// Floating elements
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  const arr = ["💖","🧸","🌸"];
+  heart.innerHTML = arr[Math.floor(Math.random()*arr.length)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20+20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}, 500);
+
+let isPlaying=false;
+
+// Play music & start landing animations
+document.getElementById("musicBtn").addEventListener("click",()=>{
+  if(!isPlaying){
+    document.getElementById("ytplayer").contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+    isPlaying=true;
+    startLandingSequence();
+  } else {
+    document.getElementById("ytplayer").contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');
+    isPlaying=false;
+  }
+});
+
+// Landing sequence
+function startLandingSequence(){
+  document.getElementById("landingText").style.opacity=1;
+  setTimeout(()=>document.getElementById("subText").style.opacity=1,1000);
+  setTimeout(()=>{
+    document.getElementById("proposal").classList.remove("hidden");
+    document.getElementById("proposalText").style.opacity=1;
+  },2500);
+}
+
+// No button behavior
+let noCount=0;
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  if(noCount<3){
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*80+"%";
+    noBtn.style.top=Math.random()*80+"%";
+  }
+});
+noBtn.addEventListener("click",()=>{
+  noCount++;
+  noBtn.style.transform=`scale(${1-0.2*noCount})`;
+  if(noCount>=3){
+    noBtn.style.display="none";
+    document.getElementById("popup").classList.remove("hidden"); // popup shows
+  }
+});
+function closePopup(){document.getElementById("popup").classList.add("hidden");}
+
+// Kabul Hai Button
+document.getElementById("yesBtn").addEventListener("click",()=>{
+  document.body.style.background="linear-gradient(135deg,#ffe0e8,#ffb6c1)";
+  startRoseRain();
+  document.getElementById("flowerSection").classList.remove("hidden");
+});
+
+// Grab Flower
+document.getElementById("grabFlowerBtn").addEventListener("click",()=>{
+  document.getElementById("flowerArea").classList.remove("hidden");
+  setTimeout(()=>document.getElementById("letter").style.opacity=1,3000);
+});
+
+// Rose Rain Animation
+function startRoseRain(){
+  const container=document.getElementById("roseContainer");
+  for(let i=0;i<50;i++){
+    const rose=document.createElement("div");
+    rose.className="rose";
+    rose.innerText="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    rose.style.animationDuration=(3+Math.random()*3)+"s";
+    container.appendChild(rose);
+    setTimeout(()=>rose.remove(),5000);
+  }
+}
+</script>
+</body>
+</html>
